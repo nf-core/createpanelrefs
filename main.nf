@@ -17,7 +17,6 @@ IMPORT FUNCTIONS / MODULES / SUBWORKFLOWS / WORKFLOWS
 
 include { CREATEPANELREFS         } from './workflows/createpanelrefs'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
-include { getReferenceNames       } from 'plugin/nf-core-utils'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
 include { PREPARE_GENOME          } from './subworkflows/local/prepare_genome'
 include { MULTIQC                 } from './modules/nf-core/multiqc'
@@ -63,15 +62,13 @@ workflow {
         params.gens_pon_name,
         params.mutect2_pon_name,
         params.genome,
-        params.genomes,
         params.igenomes_ignore,
         params.references,
         params.references_datasheets_path,
         references_schema,
-        params.subMap(getReferenceNames(schema: references_schema)),
+        params,
         params.assay,
         assay_schema,
-        params.subMap(getReferenceNames(schema: assay_schema)),
     )
 
     def references = PIPELINE_INITIALISATION.out.references.getVal()

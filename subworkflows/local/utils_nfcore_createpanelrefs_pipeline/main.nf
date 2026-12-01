@@ -49,15 +49,13 @@ workflow PIPELINE_INITIALISATION {
     gens_pon_name
     mutect2_pon_name
     genome // string: iGenomes key, or datasheet name with igenomes_ignore
-    genomes // map: iGenomes catalogue
     igenomes_ignore // boolean: Read --genome as a datasheet name
     references_datasheet // string: Path to a references datasheet
     references_datasheets_path // string: Location of the datasheets used with igenomes_ignore
     references_schema // string: Path to the references datasheet schema
-    references_params // map: Reference params: null reads the datasheet or genome config, false turns one off
+    pipeline_params // map: Pipeline params: getReferences() reads the reference params, genome and genomes from it
     assay_datasheet // string: Path to an assay datasheet
     assay_schema // string: Path to the assay datasheet schema
-    assay_params // map: Assay params: null reads the assay datasheet, false turns one off
 
     main:
 
@@ -185,7 +183,7 @@ workflow PIPELINE_INITIALISATION {
     def references_resolved = getReferences(
         schema: references_schema,
         rows: references_rows,
-        params: references_params + [genome: genome, genomes: genomes],
+        params: pipeline_params,
     )
 
     //
@@ -195,7 +193,7 @@ workflow PIPELINE_INITIALISATION {
     if (assay_rows) {
         assayGenomeMatchError(datasheetGenome(assay_rows), references_rows ? datasheetGenome(references_rows) : genome)
     }
-    def assay_resolved = getReferences(schema: assay_schema, rows: assay_rows, params: assay_params)
+    def assay_resolved = getReferences(schema: assay_schema, rows: assay_rows, params: pipeline_params + [genomes: null])
 
     //
     // Create channel from input file provided through input
