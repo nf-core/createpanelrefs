@@ -185,9 +185,7 @@ workflow PIPELINE_INITIALISATION {
     def references_resolved = getReferences(
         schema: references_schema,
         rows: references_rows,
-        params: references_params,
-        genome: genome,
-        genomes: genomes,
+        params: references_params + [genome: genome, genomes: genomes],
     )
 
     //
