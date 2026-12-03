@@ -16,6 +16,7 @@ class UTILS {
         def snapshot_ignore_list = [
             "Creating env using",
             "Downloading plugin",
+            "getReferences() is beta",
             "Got an interrupted  exception while taking agent result",
             "No citation metadata found for tool 'coreutils'",
             "No citation metadata found for tool 'find'",
