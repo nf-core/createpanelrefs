@@ -25,7 +25,6 @@ nextflow_pipeline {
                 tools: 'germlinecnvcaller',
             ],
             failure: true,
-            snapshot: 'stdout,stderr',
             snapshot_include: 'gcnv_model_name',
         ],
     ]

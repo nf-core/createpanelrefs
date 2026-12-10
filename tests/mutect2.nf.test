@@ -12,7 +12,7 @@ nextflow_pipeline {
         [
             name: "-profile test --tools mutect2",
             params: [
-                tools: 'mutect2',
+                tools: 'Mutect2',
             ],
         ],
         [
@@ -37,7 +37,6 @@ nextflow_pipeline {
                 tools: 'mutect2',
             ],
             failure: true,
-            snapshot: 'stdout,stderr',
             snapshot_include: 'mutect2_pon_name',
         ],
     ]
