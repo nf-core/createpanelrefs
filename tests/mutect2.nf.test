@@ -37,7 +37,7 @@ nextflow_pipeline {
                 tools: 'mutect2',
             ],
             failure: true,
-            snapshot: 'stdout',
+            snapshot: 'stdout,stderr',
             snapshot_include: 'mutect2_pon_name',
         ],
     ]
