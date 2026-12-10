@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [#115](https://github.com/nf-core/createpanelrefs/pull/115) - Update all nf-core modules
 - [#116](https://github.com/nf-core/createpanelrefs/pull/116) - Template update for nf-core/tools v4.2.2
 - [#117](https://github.com/nf-core/createpanelrefs/pull/117) - `--tools` is now case-insensitive
+- [#117](https://github.com/nf-core/createpanelrefs/pull/117) - Bump nft-utils to 2.0.1
 
 ### `Fixed`
 

@@ -15,7 +15,6 @@ class UTILS {
         // These strings are not stable and should be ignored
         def snapshot_ignore_list = [
             "Creating env using",
-            "Downloading plugin",
             "Got an interrupted  exception while taking agent result",
             "No citation metadata found for tool 'coreutils'",
             "No citation metadata found for tool 'find'",
@@ -27,11 +26,11 @@ class UTILS {
         ]
 
         // stable_name: All files + folders in ${outdir}/ with a stable name
-        def stable_name = getAllFilesFromDir(outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'gatk4/genomicsdb/*/*/__*-*_*', 'gatk4/genomicsdb/*/*/__*-*_*/*', 'gatk4/genomicsdb/**/genomicsdb_meta_dir/genomicsdb_meta_*.json'])
+        def stable_name = getAllFilesFromPath(outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'gatk4/genomicsdb/*/*/__*-*_*', 'gatk4/genomicsdb/*/*/__*-*_*/*', 'gatk4/genomicsdb/**/genomicsdb_meta_dir/genomicsdb_meta_*.json'])
         // stable_content: All files in ${outdir}/ with stable content
-        def stable_content = getAllFilesFromDir(outdir, ignoreFile: 'tests/.nftignore', ignore: [scenario.ignoreFiles])
+        def stable_content = getAllFilesFromPath(outdir, relative: false, ignoreFile: 'tests/.nftignore', ignore: scenario.ignoreFiles)
         // vcf_files: All vcf files
-        def vcf_files = getAllFilesFromDir(outdir, include: ['**/*.vcf{,.gz}'], ignore: [scenario.ignoreFiles])
+        def vcf_files = getAllFilesFromPath(outdir, relative: false, include: ['**/*.vcf{,.gz}'], ignore: scenario.ignoreFiles)
 
         def assertion = []
 
