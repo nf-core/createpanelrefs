@@ -52,7 +52,6 @@ nextflow_pipeline {
                 tools: 'gens',
             ],
             failure: true,
-            snapshot: 'stdout',
             snapshot_include: 'gens_pon_name',
         ],
     ]

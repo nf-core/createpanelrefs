@@ -273,6 +273,6 @@ def checkPonName(tools, pon_names) {
 // Define list of tools to run
 //
 def defineToolsList(input_tools) {
-    def tools_list = input_tools ? input_tools.tokenize(',') : []
+    def tools_list = input_tools ? input_tools.toLowerCase().tokenize(',') : []
     return tools_list.sort().unique()
 }

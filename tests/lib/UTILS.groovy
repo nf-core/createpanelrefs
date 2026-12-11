@@ -15,7 +15,6 @@ class UTILS {
         // These strings are not stable and should be ignored
         def snapshot_ignore_list = [
             "Creating env using",
-            "Downloading plugin",
             "Got an interrupted  exception while taking agent result",
             "No citation metadata found for tool 'coreutils'",
             "No citation metadata found for tool 'find'",
@@ -27,11 +26,11 @@ class UTILS {
         ]
 
         // stable_name: All files + folders in ${outdir}/ with a stable name
-        def stable_name = getAllFilesFromDir(outdir, relative: true, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'gatk4/genomicsdb/*/*/__*-*_*', 'gatk4/genomicsdb/*/*/__*-*_*/*', 'gatk4/genomicsdb/**/genomicsdb_meta_dir/genomicsdb_meta_*.json'])
+        def stable_name = getAllFilesFromPath(outdir, includeDir: true, ignore: ['pipeline_info/*.{html,json,txt}', 'gatk4/genomicsdb/*/*/__*-*_*', 'gatk4/genomicsdb/*/*/__*-*_*/*', 'gatk4/genomicsdb/**/genomicsdb_meta_dir/genomicsdb_meta_*.json'])
         // stable_content: All files in ${outdir}/ with stable content
-        def stable_content = getAllFilesFromDir(outdir, ignoreFile: 'tests/.nftignore', ignore: [scenario.ignoreFiles])
+        def stable_content = getAllFilesFromPath(outdir, relative: false, ignoreFile: 'tests/.nftignore', ignore: scenario.ignoreFiles)
         // vcf_files: All vcf files
-        def vcf_files = getAllFilesFromDir(outdir, include: ['**/*.vcf{,.gz}'], ignore: [scenario.ignoreFiles])
+        def vcf_files = getAllFilesFromPath(outdir, relative: false, include: ['**/*.vcf{,.gz}'], ignore: scenario.ignoreFiles)
 
         def assertion = []
 
@@ -48,31 +47,15 @@ class UTILS {
             assertion.add(stable_content.isEmpty() ? 'No stable content' : stable_content)
         }
 
-        // If we have a snapshot options in scenario then we allow to capture either stderr, stdout or both
-        // With options to include specific stings
-        def workflow_std = []
-        // Otherwise, we always capture stdout and stderr for any WARN message
-        // Both have additional possibilities to ignore some strings
+        // Capture WARN lines from stdout and stderr, plus the lines matching snapshot_include
+        // Both ignore the strings in snapshot_ignore
         def filter_args = [ignore: snapshot_ignore_list + (scenario.snapshot_ignore ?: [])]
+        def workflow_std = workflow.stderr + workflow.stdout
 
-        workflow_std = workflow.stderr + workflow.stdout
-        filter_args.include = ["WARN"]
+        assertion.add(filterNextflowOutput(workflow_std, filter_args + [include: ["WARN"]]) ?: "No warnings")
 
-        assertion.add(filterNextflowOutput(workflow_std, filter_args) ?: "No warnings")
-
-        if (scenario.snapshot) {
-            workflow_std = scenario.snapshot.split(',')
-                .findAll { it in ['stderr', 'stdout'] }
-                .collect { workflow."$it" }
-                .flatten()
-
-            filter_args.remove('include')
-
-            if (scenario.snapshot_include) {
-                filter_args.include = [scenario.snapshot_include]
-            }
-
-            assertion.add(filterNextflowOutput(workflow_std, filter_args) ?: "No content")
+        if (scenario.snapshot_include) {
+            assertion.add(filterNextflowOutput(workflow_std, filter_args + [include: [scenario.snapshot_include]]) ?: "No content")
         }
 
         return assertion
