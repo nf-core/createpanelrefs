@@ -30,17 +30,6 @@ include { softwareVersionsToYAML  } from 'plugin/nf-core-utils'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-GENOME PARAMETER VALUES
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- */
-
-// A genome param given on the command line or in a config wins over the --genome entry
-def genomeParam(String name, String attribute = name) {
-    return params[name] ?: getGenomeAttribute(attribute)
-}
-
-/*
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 RUN MAIN WORKFLOW
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
@@ -267,19 +256,19 @@ workflow {
         tools,
         params.cnvkit_annotate,
         params.cnvkit_targets,
-        genomeParam('dict'),
-        genomeParam('fai'),
-        genomeParam('fasta'),
-        genomeParam('gcnv_exclude_bed'),
-        genomeParam('gcnv_exclude_interval_list'),
-        genomeParam('gcnv_mappable_regions'),
-        genomeParam('gcnv_ploidy_priors'),
-        genomeParam('gcnv_segmental_duplications'),
-        genomeParam('gcnv_target_bed'),
-        genomeParam('gcnv_target_interval_list'),
-        genomeParam('gens_interval_list'),
+        params.dict,
+        params.fai,
+        params.fasta,
+        params.gcnv_exclude_bed,
+        params.gcnv_exclude_interval_list,
+        params.gcnv_mappable_regions,
+        params.gcnv_ploidy_priors,
+        params.gcnv_segmental_duplications,
+        params.gcnv_target_bed,
+        params.gcnv_target_interval_list,
+        params.gens_interval_list,
         params.mutect2_intervals_num,
-        genomeParam('mutect2_target_bed'),
+        params.mutect2_target_bed,
     )
 
     // WORKFLOW: Run main workflow
