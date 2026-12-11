@@ -34,24 +34,205 @@ GENOME PARAMETER VALUES
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
-params.dict                        = getGenomeAttribute('dict')
-params.fai                         = getGenomeAttribute('fai')
-params.fasta                       = getGenomeAttribute('fasta')
-params.gcnv_exclude_bed            = getGenomeAttribute('gcnv_exclude_bed')
-params.gcnv_exclude_interval_list  = getGenomeAttribute('gcnv_exclude_interval_list')
-params.gcnv_mappable_regions       = getGenomeAttribute('gcnv_mappable_regions')
-params.gcnv_ploidy_priors          = getGenomeAttribute('gcnv_ploidy_priors')
-params.gcnv_segmental_duplications = getGenomeAttribute('gcnv_segmental_duplications')
-params.gcnv_target_bed             = getGenomeAttribute('gcnv_target_bed')
-params.gcnv_target_interval_list   = getGenomeAttribute('gcnv_target_interval_list')
-params.gens_interval_list          = getGenomeAttribute('gens_interval_list')
-params.mutect2_target_bed          = getGenomeAttribute('mutect2_target_bed')
+// A genome param given on the command line or in a config wins over the --genome entry
+def genomeParam(String name, String attribute = name) {
+    return params[name] ?: getGenomeAttribute(attribute)
+}
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 RUN MAIN WORKFLOW
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
+
+params {
+
+    // Path to comma-separated file containing information about the samples in the experiment.
+    input: String?
+
+    // The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.
+    outdir: String?
+
+    // Email address for completion summary.
+    email: String?
+
+    // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
+    multiqc_title: String?
+
+    // Tools to use for building Panel of Normals or models.
+    tools: String?
+
+    // Name of iGenomes reference.
+    genome: String?
+
+    // Path to FASTA genome file.
+    fasta: String?
+
+    // Path to sequence dictionary file
+    dict: String?
+
+    // Path to fasta index file
+    fai: String?
+
+    // Path to GENS interval list file
+    gens_interval_list: String?
+
+    // Path to directory for a bed file containing regions to be exluded from the analysis.
+    gcnv_exclude_bed: String?
+
+    // Path to directory for exclude_interval_list file.
+    gcnv_exclude_interval_list: String?
+
+    // Path to Umap single-read mappability track in .bed or .bed.gz format. Overlapping intervals must be merged.
+    gcnv_mappable_regions: String?
+
+    // Path to a file containing ploidy priors table.
+    gcnv_ploidy_priors: String?
+
+    // Path to segmental-duplication track in .bed or .bed.gz format. Overlapping intervals must be merged.
+    gcnv_segmental_duplications: String?
+
+    // Path to directory for target bed file.
+    gcnv_target_bed: String?
+
+    // Path to directory for target interval_list file.
+    gcnv_target_interval_list: String?
+
+    // Path to target bed file
+    mutect2_target_bed: String?
+
+    // Do not load the iGenomes reference config.
+    igenomes_ignore: Boolean = false
+
+    // The base path to the igenomes reference files
+    igenomes_base: String = 's3://ngi-igenomes/igenomes/'
+
+    // Path to a gene annotation file used to label the CNVkit target regions.
+    cnvkit_annotate: String?
+
+    // Sequencing method used by CNVkit batch.
+    cnvkit_method: String = 'wgs'
+
+    // Name for panel of normals.
+    cnvkit_pon_name: String = 'cnvkit'
+
+    // Path to directory for target file.
+    cnvkit_targets: String?
+
+    // GENS panel of normals analysis type ('srs' or 'lrs').
+    gens_analysis_type: String = 'srs'
+
+    // Length (in bp) of the bins. If zero, no binning will be performed.
+    gens_bin_length: Float = 100
+
+    // Maximum chunk size when writing the HDF5 file
+    gens_maximum_chunk_size: Float = 167772150
+
+    // Minimum interval median percentile for gatk CreateReadCountPanelOfNormals
+    gens_min_interval_median_percentile: Float = 5
+
+    // Run mosdepth with `--fast-mode` when computing long-read coverage ('lrs').
+    gens_mosdepth_fast_mode: Boolean = true
+
+    // Name for panel of normals.
+    gens_pon_name: String = 'gens'
+
+    // Output file format for count data
+    gens_readcount_format: String = 'HDF5'
+
+    // Specifies which analysis type for the pipeline- either 'wgs' or 'wes'.
+    gcnv_analysis_type: String = 'wgs'
+
+    // Length (in bp) of the bins. If zero, no binning will be performed.
+    gcnv_bin_length: Float = 1000
+
+    // Length (in bp) of the padding regions on each side of the intervals.
+    gcnv_padding: Float = 0
+
+    // Name for panel of normals.
+    gcnv_model_name: String = 'germlinecnvcaller'
+
+    // Output file format for count data
+    gcnv_readcount_format: String = 'HDF5'
+
+    // When scattering with this argument, each of the resultant files will (ideally) have this amount of interval-counts.
+    gcnv_scatter_content: Float = 5000
+
+    // Number of intervals.
+    mutect2_intervals_num: Float = 20
+
+    // Name for panel of normals.
+    mutect2_pon_name: String = 'mutect2'
+
+    // Git commit id for Institutional configs.
+    custom_config_version: String = 'master'
+
+    // Base directory for Institutional configs.
+    custom_config_base: String = 'https://raw.githubusercontent.com/nf-core/configs/master'
+
+    // Institutional config name.
+    config_profile_name: String?
+
+    // Institutional config description.
+    config_profile_description: String?
+
+    // Institutional config contact information.
+    config_profile_contact: String?
+
+    // Institutional config URL link.
+    config_profile_url: String?
+
+    // Display version and exit.
+    version: Boolean = false
+
+    // Method used to save pipeline results to output directory.
+    publish_dir_mode: String = 'copy'
+
+    // Email address for completion summary, only when pipeline fails.
+    email_on_fail: String?
+
+    // Send plain-text email instead of HTML.
+    plaintext_email: Boolean = false
+
+    // File size limit when attaching MultiQC reports to summary emails.
+    max_multiqc_email_size: String = '25.MB'
+
+    // Do not use coloured log outputs.
+    monochrome_logs: Boolean = false
+
+    // Custom config file to supply to MultiQC.
+    multiqc_config: Path?
+
+    // Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file
+    multiqc_logo: Path?
+
+    // Custom MultiQC yaml file containing HTML including a methods description.
+    multiqc_methods_description: Path?
+
+    // Boolean whether to validate parameters against the schema at runtime
+    validate_params: Boolean = true
+
+    // Base URL or local path to location of modules test dataset files
+    modules_testdata_base_path: String = 'https://raw.githubusercontent.com/nf-core/test-datasets/'
+
+    // Base URL or local path to location of pipeline test dataset files
+    pipelines_testdata_base_path: String = 'https://raw.githubusercontent.com/nf-core/test-datasets/'
+
+    // Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.
+    trace_report_suffix: String
+
+    // Display the help message.
+    help = false
+
+    // Display the full detailed help message.
+    help_full: Boolean = false
+
+    // Display hidden parameters in the help message (only works when --help or --help_full are provided).
+    show_hidden: Boolean = false
+
+    // Genome references, keyed by --genome, set in config
+    genomes: Map = [:]
+}
 
 workflow {
 
@@ -86,19 +267,19 @@ workflow {
         tools,
         params.cnvkit_annotate,
         params.cnvkit_targets,
-        params.dict,
-        params.fai,
-        params.fasta,
-        params.gcnv_exclude_bed,
-        params.gcnv_exclude_interval_list,
-        params.gcnv_mappable_regions,
-        params.gcnv_ploidy_priors,
-        params.gcnv_segmental_duplications,
-        params.gcnv_target_bed,
-        params.gcnv_target_interval_list,
-        params.gens_interval_list,
+        genomeParam('dict'),
+        genomeParam('fai'),
+        genomeParam('fasta'),
+        genomeParam('gcnv_exclude_bed'),
+        genomeParam('gcnv_exclude_interval_list'),
+        genomeParam('gcnv_mappable_regions'),
+        genomeParam('gcnv_ploidy_priors'),
+        genomeParam('gcnv_segmental_duplications'),
+        genomeParam('gcnv_target_bed'),
+        genomeParam('gcnv_target_interval_list'),
+        genomeParam('gens_interval_list'),
         params.mutect2_intervals_num,
-        params.mutect2_target_bed,
+        genomeParam('mutect2_target_bed'),
     )
 
     // WORKFLOW: Run main workflow
