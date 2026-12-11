@@ -129,7 +129,7 @@ params {
     gens_maximum_chunk_size: Integer = 167772150
 
     // Minimum interval median percentile for gatk CreateReadCountPanelOfNormals
-    gens_min_interval_median_percentile: Float = 5
+    gens_min_interval_median_percentile: Float = 5.0
 
     // Run mosdepth with `--fast-mode` when computing long-read coverage ('lrs').
     gens_mosdepth_fast_mode: Boolean = true
