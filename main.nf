@@ -123,10 +123,10 @@ params {
     gens_analysis_type: String = 'srs'
 
     // Length (in bp) of the bins. If zero, no binning will be performed.
-    gens_bin_length: Float = 100
+    gens_bin_length: Integer = 100
 
     // Maximum chunk size when writing the HDF5 file
-    gens_maximum_chunk_size: Float = 167772150
+    gens_maximum_chunk_size: Integer = 167772150
 
     // Minimum interval median percentile for gatk CreateReadCountPanelOfNormals
     gens_min_interval_median_percentile: Float = 5
@@ -144,10 +144,10 @@ params {
     gcnv_analysis_type: String = 'wgs'
 
     // Length (in bp) of the bins. If zero, no binning will be performed.
-    gcnv_bin_length: Float = 1000
+    gcnv_bin_length: Integer = 1000
 
     // Length (in bp) of the padding regions on each side of the intervals.
-    gcnv_padding: Float = 0
+    gcnv_padding: Integer = 0
 
     // Name for panel of normals.
     gcnv_model_name: String = 'germlinecnvcaller'
@@ -156,10 +156,10 @@ params {
     gcnv_readcount_format: String = 'HDF5'
 
     // When scattering with this argument, each of the resultant files will (ideally) have this amount of interval-counts.
-    gcnv_scatter_content: Float = 5000
+    gcnv_scatter_content: Integer = 5000
 
     // Number of intervals.
-    mutect2_intervals_num: Float = 20
+    mutect2_intervals_num: Integer = 20
 
     // Name for panel of normals.
     mutect2_pon_name: String = 'mutect2'
