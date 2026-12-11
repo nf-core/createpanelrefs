@@ -226,6 +226,18 @@ params {
 workflow {
 
     main:
+    def dict                        = params.dict                        ?: getGenomeAttribute('dict')
+    def fai                         = params.fai                         ?: getGenomeAttribute('fai')
+    def fasta                       = params.fasta                       ?: getGenomeAttribute('fasta')
+    def gcnv_exclude_bed            = params.gcnv_exclude_bed            ?: getGenomeAttribute('gcnv_exclude_bed')
+    def gcnv_exclude_interval_list  = params.gcnv_exclude_interval_list  ?: getGenomeAttribute('gcnv_exclude_interval_list')
+    def gcnv_mappable_regions       = params.gcnv_mappable_regions       ?: getGenomeAttribute('gcnv_mappable_regions')
+    def gcnv_ploidy_priors          = params.gcnv_ploidy_priors          ?: getGenomeAttribute('gcnv_ploidy_priors')
+    def gcnv_segmental_duplications = params.gcnv_segmental_duplications ?: getGenomeAttribute('gcnv_segmental_duplications')
+    def gcnv_target_bed             = params.gcnv_target_bed             ?: getGenomeAttribute('gcnv_target_bed')
+    def gcnv_target_interval_list   = params.gcnv_target_interval_list   ?: getGenomeAttribute('gcnv_target_interval_list')
+    def gens_interval_list          = params.gens_interval_list          ?: getGenomeAttribute('gens_interval_list')
+    def mutect2_target_bed          = params.mutect2_target_bed          ?: getGenomeAttribute('mutect2_target_bed')
     // Define list of tools to run
     def tools = defineToolsList(params.tools)
 
@@ -256,19 +268,19 @@ workflow {
         tools,
         params.cnvkit_annotate,
         params.cnvkit_targets,
-        params.dict,
-        params.fai,
-        params.fasta,
-        params.gcnv_exclude_bed,
-        params.gcnv_exclude_interval_list,
-        params.gcnv_mappable_regions,
-        params.gcnv_ploidy_priors,
-        params.gcnv_segmental_duplications,
-        params.gcnv_target_bed,
-        params.gcnv_target_interval_list,
-        params.gens_interval_list,
+        dict,
+        fai,
+        fasta,
+        gcnv_exclude_bed,
+        gcnv_exclude_interval_list,
+        gcnv_mappable_regions,
+        gcnv_ploidy_priors,
+        gcnv_segmental_duplications,
+        gcnv_target_bed,
+        gcnv_target_interval_list,
+        gens_interval_list,
         params.mutect2_intervals_num,
-        params.mutect2_target_bed,
+        mutect2_target_bed,
     )
 
     // WORKFLOW: Run main workflow
