@@ -36,6 +36,8 @@ RUN MAIN WORKFLOW
 
 params {
 
+    // Params without a default here take it from nextflow.config, which reads them before this block runs
+
     // ---- Input/output options ----
 
     // Path to comma-separated file containing information about the samples in the experiment.
@@ -55,10 +57,10 @@ params {
     genome: String?
 
     // Do not load the iGenomes reference config.
-    igenomes_ignore: Boolean = false
+    igenomes_ignore: Boolean
 
     // The base path to the igenomes reference files
-    igenomes_base: String = 's3://ngi-igenomes/igenomes/'
+    igenomes_base: String
 
     // Path to FASTA genome file.
     fasta: String?
@@ -99,7 +101,7 @@ params {
     // ---- CNVkit options ----
 
     // Path to a gene annotation file used to label the CNVkit target regions.
-    cnvkit_annotate: String?
+    cnvkit_annotate: Path?
 
     // Sequencing method used by CNVkit batch.
     cnvkit_method: String = 'wgs'
@@ -108,7 +110,7 @@ params {
     cnvkit_pon_name: String = 'cnvkit'
 
     // Path to directory for target file.
-    cnvkit_targets: String?
+    cnvkit_targets: Path?
 
     // ---- GENS options ----
 
@@ -164,10 +166,10 @@ params {
     // ---- Institutional config options ----
 
     // Git commit id for Institutional configs.
-    custom_config_version: String = 'master'
+    custom_config_version: String
 
     // Base directory for Institutional configs.
-    custom_config_base: String = 'https://raw.githubusercontent.com/nf-core/configs/master'
+    custom_config_base: String
 
     // Institutional config name.
     config_profile_name: String?
@@ -187,7 +189,7 @@ params {
     version: Boolean = false
 
     // Method used to save pipeline results to output directory.
-    publish_dir_mode: String = 'copy'
+    publish_dir_mode: String
 
     // Email address for completion summary.
     email: String?
@@ -202,7 +204,7 @@ params {
     max_multiqc_email_size: String = '25.MB'
 
     // Do not use coloured log outputs.
-    monochrome_logs: Boolean = false
+    monochrome_logs: Boolean
 
     // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
     multiqc_title: String?
@@ -220,7 +222,7 @@ params {
     validate_params: Boolean = true
 
     // Base URL or local path to location of modules test dataset files
-    modules_testdata_base_path: String = 'https://raw.githubusercontent.com/nf-core/test-datasets/'
+    modules_testdata_base_path: String
 
     // Base URL or local path to location of pipeline test dataset files
     pipelines_testdata_base_path: String = 'https://raw.githubusercontent.com/nf-core/test-datasets/'
@@ -229,6 +231,7 @@ params {
     trace_report_suffix: String
 
     // Display the help message.
+    // Untyped: --help also takes a param name, e.g. --help genome
     help = false
 
     // Display the full detailed help message.
@@ -246,18 +249,18 @@ params {
 workflow {
 
     main:
-    def dict                        = resolveReference(params.dict,                        'dict')
-    def fai                         = resolveReference(params.fai,                         'fai')
-    def fasta                       = resolveReference(params.fasta,                       'fasta')
-    def gcnv_exclude_bed            = resolveReference(params.gcnv_exclude_bed,            'gcnv_exclude_bed')
-    def gcnv_exclude_interval_list  = resolveReference(params.gcnv_exclude_interval_list,  'gcnv_exclude_interval_list')
-    def gcnv_mappable_regions       = resolveReference(params.gcnv_mappable_regions,       'gcnv_mappable_regions')
-    def gcnv_ploidy_priors          = resolveReference(params.gcnv_ploidy_priors,          'gcnv_ploidy_priors')
-    def gcnv_segmental_duplications = resolveReference(params.gcnv_segmental_duplications, 'gcnv_segmental_duplications')
-    def gcnv_target_bed             = resolveReference(params.gcnv_target_bed,             'gcnv_target_bed')
-    def gcnv_target_interval_list   = resolveReference(params.gcnv_target_interval_list,   'gcnv_target_interval_list')
-    def gens_interval_list          = resolveReference(params.gens_interval_list,          'gens_interval_list')
-    def mutect2_target_bed          = resolveReference(params.mutect2_target_bed,          'mutect2_target_bed')
+    def dict                        = resolveReference('dict')
+    def fai                         = resolveReference('fai')
+    def fasta                       = resolveReference('fasta')
+    def gcnv_exclude_bed            = resolveReference('gcnv_exclude_bed')
+    def gcnv_exclude_interval_list  = resolveReference('gcnv_exclude_interval_list')
+    def gcnv_mappable_regions       = resolveReference('gcnv_mappable_regions')
+    def gcnv_ploidy_priors          = resolveReference('gcnv_ploidy_priors')
+    def gcnv_segmental_duplications = resolveReference('gcnv_segmental_duplications')
+    def gcnv_target_bed             = resolveReference('gcnv_target_bed')
+    def gcnv_target_interval_list   = resolveReference('gcnv_target_interval_list')
+    def gens_interval_list          = resolveReference('gens_interval_list')
+    def mutect2_target_bed          = resolveReference('mutect2_target_bed')
     // Define list of tools to run
     def tools = defineToolsList(params.tools)
 
@@ -554,6 +557,7 @@ workflow NFCORE_CREATEPANELREFS {
 }
 
 // Resolve a reference param: 'false' turns it off, unset (null) falls back to the --genome attribute
-def resolveReference(String value, String name) {
+def resolveReference(String name) {
+    def value = params[name]
     return value == 'false' ? null : (value ?: getGenomeAttribute(name))
 }

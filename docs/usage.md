@@ -107,6 +107,7 @@ To further assist in reproducibility, you can use share and reuse [parameter fil
 
 Reference files not given on the command line come from `--genome`.
 Set a reference parameter to `false` to skip the `--genome` file, e.g. `--mutect2_target_bed false`.
+In a params file, write it as the string `"false"`.
 
 ### cnvkit
 
