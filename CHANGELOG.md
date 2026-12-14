@@ -21,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Parameters`
 
+- [#118](https://github.com/nf-core/createpanelrefs/pull/118) - Reference parameters accept `false` to skip the `--genome` file
+
 ### `Dependencies` - modules
 
 | Dependency | Old version | New version |

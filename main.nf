@@ -226,18 +226,18 @@ params {
 workflow {
 
     main:
-    def dict                        = params.dict                        ?: getGenomeAttribute('dict')
-    def fai                         = params.fai                         ?: getGenomeAttribute('fai')
-    def fasta                       = params.fasta                       ?: getGenomeAttribute('fasta')
-    def gcnv_exclude_bed            = params.gcnv_exclude_bed            ?: getGenomeAttribute('gcnv_exclude_bed')
-    def gcnv_exclude_interval_list  = params.gcnv_exclude_interval_list  ?: getGenomeAttribute('gcnv_exclude_interval_list')
-    def gcnv_mappable_regions       = params.gcnv_mappable_regions       ?: getGenomeAttribute('gcnv_mappable_regions')
-    def gcnv_ploidy_priors          = params.gcnv_ploidy_priors          ?: getGenomeAttribute('gcnv_ploidy_priors')
-    def gcnv_segmental_duplications = params.gcnv_segmental_duplications ?: getGenomeAttribute('gcnv_segmental_duplications')
-    def gcnv_target_bed             = params.gcnv_target_bed             ?: getGenomeAttribute('gcnv_target_bed')
-    def gcnv_target_interval_list   = params.gcnv_target_interval_list   ?: getGenomeAttribute('gcnv_target_interval_list')
-    def gens_interval_list          = params.gens_interval_list          ?: getGenomeAttribute('gens_interval_list')
-    def mutect2_target_bed          = params.mutect2_target_bed          ?: getGenomeAttribute('mutect2_target_bed')
+    def dict                        = resolveReference(params.dict,                        'dict')
+    def fai                         = resolveReference(params.fai,                         'fai')
+    def fasta                       = resolveReference(params.fasta,                       'fasta')
+    def gcnv_exclude_bed            = resolveReference(params.gcnv_exclude_bed,            'gcnv_exclude_bed')
+    def gcnv_exclude_interval_list  = resolveReference(params.gcnv_exclude_interval_list,  'gcnv_exclude_interval_list')
+    def gcnv_mappable_regions       = resolveReference(params.gcnv_mappable_regions,       'gcnv_mappable_regions')
+    def gcnv_ploidy_priors          = resolveReference(params.gcnv_ploidy_priors,          'gcnv_ploidy_priors')
+    def gcnv_segmental_duplications = resolveReference(params.gcnv_segmental_duplications, 'gcnv_segmental_duplications')
+    def gcnv_target_bed             = resolveReference(params.gcnv_target_bed,             'gcnv_target_bed')
+    def gcnv_target_interval_list   = resolveReference(params.gcnv_target_interval_list,   'gcnv_target_interval_list')
+    def gens_interval_list          = resolveReference(params.gens_interval_list,          'gens_interval_list')
+    def mutect2_target_bed          = resolveReference(params.mutect2_target_bed,          'mutect2_target_bed')
     // Define list of tools to run
     def tools = defineToolsList(params.tools)
 
@@ -531,4 +531,9 @@ workflow NFCORE_CREATEPANELREFS {
     germlinecnvcaller_cnv          = CREATEPANELREFS.out.germlinecnvcaller_cnv
     germlinecnvcaller_ploidy_model = CREATEPANELREFS.out.germlinecnvcaller_ploidy_model
     germlinecnvcaller_read_counts  = CREATEPANELREFS.out.germlinecnvcaller_read_counts
+}
+
+// Resolve a reference param: 'false' turns it off, unset (null) falls back to the --genome attribute
+def resolveReference(String value, String name) {
+    return value == 'false' ? null : (value ?: getGenomeAttribute(name))
 }
