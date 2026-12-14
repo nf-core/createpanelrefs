@@ -36,7 +36,7 @@ RUN MAIN WORKFLOW
 
 params {
 
-    // Params without a default here take it from nextflow.config, which reads them before this block runs
+    // No default here: set in nextflow.config, which reads it first
 
     // ---- Input/output options ----
 
@@ -107,7 +107,7 @@ params {
     cnvkit_method: String = 'wgs'
 
     // Name for panel of normals.
-    cnvkit_pon_name: String = 'cnvkit'
+    cnvkit_pon_name: String? = 'cnvkit'
 
     // Path to directory for target file.
     cnvkit_targets: Path?
@@ -130,7 +130,7 @@ params {
     gens_mosdepth_fast_mode: Boolean = true
 
     // Name for panel of normals.
-    gens_pon_name: String = 'gens'
+    gens_pon_name: String? = 'gens'
 
     // Output file format for count data
     gens_readcount_format: String = 'HDF5'
@@ -147,7 +147,7 @@ params {
     gcnv_padding: Integer = 0
 
     // Name for panel of normals.
-    gcnv_model_name: String = 'germlinecnvcaller'
+    gcnv_model_name: String? = 'germlinecnvcaller'
 
     // Output file format for count data
     gcnv_readcount_format: String = 'HDF5'
@@ -161,7 +161,7 @@ params {
     mutect2_intervals_num: Integer = 20
 
     // Name for panel of normals.
-    mutect2_pon_name: String = 'mutect2'
+    mutect2_pon_name: String? = 'mutect2'
 
     // ---- Institutional config options ----
 
@@ -231,7 +231,7 @@ params {
     trace_report_suffix: String
 
     // Display the help message.
-    // Untyped: --help also takes a param name, e.g. --help genome
+    // Untyped: --help also takes a param name
     help = false
 
     // Display the full detailed help message.
@@ -556,7 +556,7 @@ workflow NFCORE_CREATEPANELREFS {
     germlinecnvcaller_read_counts  = CREATEPANELREFS.out.germlinecnvcaller_read_counts
 }
 
-// Resolve a reference param: 'false' turns it off, unset (null) falls back to the --genome attribute
+// 'false' turns a reference off; unset falls back to --genome
 def resolveReference(String name) {
     def value = params[name]
     return value == 'false' ? null : (value ?: getGenomeAttribute(name))
