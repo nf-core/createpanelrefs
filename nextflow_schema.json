@@ -72,6 +72,20 @@
                     "fa_icon": "fas fa-book",
                     "help_text": "If using a reference genome configured in the pipeline using iGenomes, use this parameter to give the ID for the reference. This is then used to build the full paths for all required reference genome files e.g. `--genome GRCh38`. \n\nSee the [nf-core website docs](https://nf-co.re/usage/reference_genomes) for more details."
                 },
+                "igenomes_ignore": {
+                    "type": "boolean",
+                    "description": "Do not load the iGenomes reference config.",
+                    "fa_icon": "fas fa-ban",
+                    "hidden": true,
+                    "help_text": "Do not load `igenomes.config` when running the pipeline. You may choose this option if you observe clashes between custom parameters and those supplied in `igenomes.config`."
+                },
+                "igenomes_base": {
+                    "type": "string",
+                    "description": "The base path to the igenomes reference files",
+                    "fa_icon": "fas fa-ban",
+                    "hidden": true,
+                    "default": "s3://ngi-igenomes/igenomes/"
+                },
                 "fasta": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -90,23 +104,6 @@
                     "help_text": "This parameter is *mandatory* if `--genome` is not specified. If you don't have a BWA index available this will be generated for you automatically. Combine with `--save_reference` to save BWA index for future runs.",
                     "fa_icon": "far fa-file-code"
                 },
-                "dict": {
-                    "type": ["string", "boolean"],
-                    "anyOf": [
-                        {
-                            "type": "string",
-                            "pattern": "^\\S+\\.dict$",
-                            "format": "file-path",
-                            "exists": true,
-                            "mimetype": "text/plain"
-                        },
-                        {
-                            "enum": ["false", false]
-                        }
-                    ],
-                    "description": "Path to sequence dictionary file",
-                    "fa_icon": "fas fa-file"
-                },
                 "fai": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -124,12 +121,12 @@
                     "description": "Path to fasta index file",
                     "fa_icon": "fas fa-file"
                 },
-                "gens_interval_list": {
+                "dict": {
                     "type": ["string", "boolean"],
                     "anyOf": [
                         {
                             "type": "string",
-                            "pattern": "^\\S+\\.interval_list$",
+                            "pattern": "^\\S+\\.dict$",
                             "format": "file-path",
                             "exists": true,
                             "mimetype": "text/plain"
@@ -138,7 +135,7 @@
                             "enum": ["false", false]
                         }
                     ],
-                    "description": "Path to GENS interval list file",
+                    "description": "Path to sequence dictionary file",
                     "fa_icon": "fas fa-file"
                 },
                 "gcnv_exclude_bed": {
@@ -258,6 +255,23 @@
                     "description": "Path to directory for target interval_list file.",
                     "help_text": "If the regions you would like to analyse are in interval_list format, use this option. If you have a bed file, use `target_bed` parameter instead."
                 },
+                "gens_interval_list": {
+                    "type": ["string", "boolean"],
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "pattern": "^\\S+\\.interval_list$",
+                            "format": "file-path",
+                            "exists": true,
+                            "mimetype": "text/plain"
+                        },
+                        {
+                            "enum": ["false", false]
+                        }
+                    ],
+                    "description": "Path to GENS interval list file",
+                    "fa_icon": "fas fa-file"
+                },
                 "mutect2_target_bed": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -274,20 +288,6 @@
                     ],
                     "description": "Path to target bed file",
                     "fa_icon": "fas fa-file"
-                },
-                "igenomes_ignore": {
-                    "type": "boolean",
-                    "description": "Do not load the iGenomes reference config.",
-                    "fa_icon": "fas fa-ban",
-                    "hidden": true,
-                    "help_text": "Do not load `igenomes.config` when running the pipeline. You may choose this option if you observe clashes between custom parameters and those supplied in `igenomes.config`."
-                },
-                "igenomes_base": {
-                    "type": "string",
-                    "description": "The base path to the igenomes reference files",
-                    "fa_icon": "fas fa-ban",
-                    "hidden": true,
-                    "default": "s3://ngi-igenomes/igenomes/"
                 }
             }
         },

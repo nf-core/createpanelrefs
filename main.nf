@@ -36,6 +36,8 @@ RUN MAIN WORKFLOW
 
 params {
 
+    // ---- Input/output options ----
+
     // Path to comma-separated file containing information about the samples in the experiment.
     input: String?
 
@@ -48,23 +50,30 @@ params {
     // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
     multiqc_title: String?
 
+    // ---- Main options ----
+
     // Tools to use for building Panel of Normals or models.
     tools: String?
+
+    // ---- Reference genome options ----
 
     // Name of iGenomes reference.
     genome: String?
 
+    // Do not load the iGenomes reference config.
+    igenomes_ignore: Boolean = false
+
+    // The base path to the igenomes reference files
+    igenomes_base: String = 's3://ngi-igenomes/igenomes/'
+
     // Path to FASTA genome file.
     fasta: String?
-
-    // Path to sequence dictionary file
-    dict: String?
 
     // Path to fasta index file
     fai: String?
 
-    // Path to GENS interval list file
-    gens_interval_list: String?
+    // Path to sequence dictionary file
+    dict: String?
 
     // Path to directory for a bed file containing regions to be exluded from the analysis.
     gcnv_exclude_bed: String?
@@ -87,14 +96,13 @@ params {
     // Path to directory for target interval_list file.
     gcnv_target_interval_list: String?
 
+    // Path to GENS interval list file
+    gens_interval_list: String?
+
     // Path to target bed file
     mutect2_target_bed: String?
 
-    // Do not load the iGenomes reference config.
-    igenomes_ignore: Boolean = false
-
-    // The base path to the igenomes reference files
-    igenomes_base: String = 's3://ngi-igenomes/igenomes/'
+    // ---- CNVkit options ----
 
     // Path to a gene annotation file used to label the CNVkit target regions.
     cnvkit_annotate: String?
@@ -107,6 +115,8 @@ params {
 
     // Path to directory for target file.
     cnvkit_targets: String?
+
+    // ---- GENS options ----
 
     // GENS panel of normals analysis type ('srs' or 'lrs').
     gens_analysis_type: String = 'srs'
@@ -129,6 +139,8 @@ params {
     // Output file format for count data
     gens_readcount_format: String = 'HDF5'
 
+    // ---- Germlinecnvcaller options ----
+
     // Specifies which analysis type for the pipeline- either 'wgs' or 'wes'.
     gcnv_analysis_type: String = 'wgs'
 
@@ -147,11 +159,15 @@ params {
     // When scattering with this argument, each of the resultant files will (ideally) have this amount of interval-counts.
     gcnv_scatter_content: Integer = 5000
 
+    // ---- Mutect2 options ----
+
     // Number of intervals.
     mutect2_intervals_num: Integer = 20
 
     // Name for panel of normals.
     mutect2_pon_name: String = 'mutect2'
+
+    // ---- Institutional config options ----
 
     // Git commit id for Institutional configs.
     custom_config_version: String = 'master'
@@ -170,6 +186,8 @@ params {
 
     // Institutional config URL link.
     config_profile_url: String?
+
+    // ---- Generic options ----
 
     // Display version and exit.
     version: Boolean = false
@@ -218,6 +236,8 @@ params {
 
     // Display hidden parameters in the help message (only works when --help or --help_full are provided).
     show_hidden: Boolean = false
+
+    // ---- Set in config, not in the schema ----
 
     // Genome references, keyed by --genome, set in config
     genomes: Map = [:]
