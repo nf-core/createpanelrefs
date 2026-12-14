@@ -44,12 +44,6 @@ params {
     // The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.
     outdir: String?
 
-    // Email address for completion summary.
-    email: String?
-
-    // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
-    multiqc_title: String?
-
     // ---- Main options ----
 
     // Tools to use for building Panel of Normals or models.
@@ -195,6 +189,9 @@ params {
     // Method used to save pipeline results to output directory.
     publish_dir_mode: String = 'copy'
 
+    // Email address for completion summary.
+    email: String?
+
     // Email address for completion summary, only when pipeline fails.
     email_on_fail: String?
 
@@ -206,6 +203,9 @@ params {
 
     // Do not use coloured log outputs.
     monochrome_logs: Boolean = false
+
+    // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
+    multiqc_title: String?
 
     // Custom config file to supply to MultiQC.
     multiqc_config: Path?
