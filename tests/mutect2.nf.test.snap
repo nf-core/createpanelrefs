@@ -172,7 +172,7 @@
             "nextflow": "26.04.3"
         }
     },
-    "-profile test --tools mutect2 --mutect2_target_bed null --input tests/csv/1.0.0/cram.csv": {
+    "-profile test --tools mutect2 --mutect2_target_bed false --input tests/csv/1.0.0/cram.csv": {
         "content": [
             6,
             {
@@ -245,10 +245,10 @@
                 "WARN: --mutect2_pon_name is set to the default value 'mutect2'."
             ]
         ],
-        "timestamp": "2026-06-05T17:45:28.11377466",
+        "timestamp": "2026-12-14T13:08:46.202763797",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.3"
+            "nextflow": "26.04.0"
         }
     },
     "-profile test --tools mutect2 --mutect2_pon_name null": {
