@@ -111,6 +111,9 @@ Reference attributes (`--fasta`, `--fai`, `--dict` and the other reference param
 2. A references datasheet, passed with `--references`, or located from `--references_datasheets_path` with `--genome` and `--igenomes_ignore`.
 3. An iGenomes catalogue entry for `--genome`.
 
+Set a reference parameter to `false` to turn it off, whichever source supplies it, e.g. `--mutect2_target_bed false`.
+In a params file, write it as the string `"false"`.
+
 `--references` and `--genome` are mutually exclusive: passing both is an error.
 
 With `--igenomes_ignore`, `--genome` is a path under `--references_datasheets_path`, without `.yml`, e.g. `--genome GATK/GRCh38`.

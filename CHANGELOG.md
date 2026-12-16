@@ -14,13 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#108](https://github.com/nf-core/createpanelrefs/pull/108) - Back to dev
 - [#113](https://github.com/nf-core/createpanelrefs/pull/113) - Update nf-schema to 3.0.0
+- [#114](https://github.com/nf-core/createpanelrefs/pull/114) - Update nf-schema to 3.1.0
 - [#115](https://github.com/nf-core/createpanelrefs/pull/115) - Update all nf-core modules
 - [#116](https://github.com/nf-core/createpanelrefs/pull/116) - Template update for nf-core/tools v4.2.2
-- [#114](https://github.com/nf-core/createpanelrefs/pull/114) - Update nf-schema to 3.1.0
+- [#117](https://github.com/nf-core/createpanelrefs/pull/117) - `--tools` is now case-insensitive
+- [#117](https://github.com/nf-core/createpanelrefs/pull/117) - Bump nft-utils to 2.0.1
+- [#118](https://github.com/nf-core/createpanelrefs/pull/118) - Declare pipeline params in a typed params block
 
 ### `Fixed`
 
 ### `Parameters`
+
+- [#118](https://github.com/nf-core/createpanelrefs/pull/118) - Reference parameters accept `false` to skip the `--genome` file
 
 | Params                         | Status |
 | ------------------------------ | ------ |

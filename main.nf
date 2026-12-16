@@ -33,6 +33,230 @@ RUN MAIN WORKFLOW
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
+params {
+
+    // No default here: set in nextflow.config, which reads it first
+
+    // ---- Input/output options ----
+
+    // Path to comma-separated file containing information about the samples in the experiment.
+    input: String?
+
+    // The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.
+    outdir: String?
+
+    // ---- Main options ----
+
+    // Tools to use for building Panel of Normals or models.
+    tools: String?
+
+    // ---- Reference genome options ----
+
+    // Reference genome name: an iGenomes catalogue key, or a references-datasheets path when igenomes_ignore is set. Do not combine with --references.
+    genome: String?
+
+    // Path to a references-datasheets YAML supplying reference files and metadata. Do not combine with --genome.
+    references: String?
+
+    // Path to an assay datasheet YAML supplying the target files of a capture assay.
+    assay: String?
+
+    // Base URL or path for references-datasheets files loaded via --genome with --igenomes_ignore.
+    references_datasheets_path: String = 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/igenomes'
+
+    // Base path substituted for ${params.references_base_path} placeholders in datasheet paths.
+    references_base_path: String = 's3://ngi-igenomes/igenomes'
+
+    // Do not load the iGenomes reference config.
+    igenomes_ignore: Boolean
+
+    // The base path to the igenomes reference files
+    igenomes_base: String
+
+    // Path to FASTA genome file.
+    fasta: String?
+
+    // Path to fasta index file
+    fai: String?
+
+    // Path to sequence dictionary file
+    dict: String?
+
+    // Path to directory for a bed file containing regions to be exluded from the analysis.
+    gcnv_exclude_bed: String?
+
+    // Path to directory for exclude_interval_list file.
+    gcnv_exclude_interval_list: String?
+
+    // Path to Umap single-read mappability track in .bed or .bed.gz format. Overlapping intervals must be merged.
+    gcnv_mappable_regions: String?
+
+    // Path to a file containing ploidy priors table.
+    gcnv_ploidy_priors: String?
+
+    // Path to segmental-duplication track in .bed or .bed.gz format. Overlapping intervals must be merged.
+    gcnv_segmental_duplications: String?
+
+    // Path to directory for target bed file.
+    gcnv_target_bed: String?
+
+    // Path to directory for target interval_list file.
+    gcnv_target_interval_list: String?
+
+    // Path to GENS interval list file
+    gens_interval_list: String?
+
+    // Path to target bed file
+    mutect2_target_bed: String?
+
+    // ---- CNVkit options ----
+
+    // Path to a gene annotation file used to label the CNVkit target regions.
+    cnvkit_annotate: Path?
+
+    // Sequencing method used by CNVkit batch.
+    cnvkit_method: String = 'wgs'
+
+    // Name for panel of normals.
+    cnvkit_pon_name: String? = 'cnvkit'
+
+    // Path to directory for target file.
+    cnvkit_targets: Path?
+
+    // ---- GENS options ----
+
+    // GENS panel of normals analysis type ('srs' or 'lrs').
+    gens_analysis_type: String = 'srs'
+
+    // Length (in bp) of the bins. If zero, no binning will be performed.
+    gens_bin_length: Integer = 100
+
+    // Maximum chunk size when writing the HDF5 file
+    gens_maximum_chunk_size: Integer = 167772150
+
+    // Minimum interval median percentile for gatk CreateReadCountPanelOfNormals
+    gens_min_interval_median_percentile: Float = 5.0
+
+    // Run mosdepth with `--fast-mode` when computing long-read coverage ('lrs').
+    gens_mosdepth_fast_mode: Boolean = true
+
+    // Name for panel of normals.
+    gens_pon_name: String? = 'gens'
+
+    // Output file format for count data
+    gens_readcount_format: String = 'HDF5'
+
+    // ---- Germlinecnvcaller options ----
+
+    // Specifies which analysis type for the pipeline- either 'wgs' or 'wes'.
+    gcnv_analysis_type: String = 'wgs'
+
+    // Length (in bp) of the bins. If zero, no binning will be performed.
+    gcnv_bin_length: Integer = 1000
+
+    // Length (in bp) of the padding regions on each side of the intervals.
+    gcnv_padding: Integer = 0
+
+    // Name for panel of normals.
+    gcnv_model_name: String? = 'germlinecnvcaller'
+
+    // Output file format for count data
+    gcnv_readcount_format: String = 'HDF5'
+
+    // When scattering with this argument, each of the resultant files will (ideally) have this amount of interval-counts.
+    gcnv_scatter_content: Integer = 5000
+
+    // ---- Mutect2 options ----
+
+    // Number of intervals.
+    mutect2_intervals_num: Integer = 20
+
+    // Name for panel of normals.
+    mutect2_pon_name: String? = 'mutect2'
+
+    // ---- Institutional config options ----
+
+    // Git commit id for Institutional configs.
+    custom_config_version: String
+
+    // Base directory for Institutional configs.
+    custom_config_base: String
+
+    // Institutional config name.
+    config_profile_name: String?
+
+    // Institutional config description.
+    config_profile_description: String?
+
+    // Institutional config contact information.
+    config_profile_contact: String?
+
+    // Institutional config URL link.
+    config_profile_url: String?
+
+    // ---- Generic options ----
+
+    // Display version and exit.
+    version: Boolean = false
+
+    // Method used to save pipeline results to output directory.
+    publish_dir_mode: String
+
+    // Email address for completion summary.
+    email: String?
+
+    // Email address for completion summary, only when pipeline fails.
+    email_on_fail: String?
+
+    // Send plain-text email instead of HTML.
+    plaintext_email: Boolean = false
+
+    // File size limit when attaching MultiQC reports to summary emails.
+    max_multiqc_email_size: String = '25.MB'
+
+    // Do not use coloured log outputs.
+    monochrome_logs: Boolean
+
+    // MultiQC report title. Printed as page header, used for filename if not otherwise specified.
+    multiqc_title: String?
+
+    // Custom config file to supply to MultiQC.
+    multiqc_config: Path?
+
+    // Custom logo file to supply to MultiQC. File name must also be set in the MultiQC config file
+    multiqc_logo: Path?
+
+    // Custom MultiQC yaml file containing HTML including a methods description.
+    multiqc_methods_description: Path?
+
+    // Boolean whether to validate parameters against the schema at runtime
+    validate_params: Boolean = true
+
+    // Base URL or local path to location of modules test dataset files
+    modules_testdata_base_path: String
+
+    // Base URL or local path to location of pipeline test dataset files
+    pipelines_testdata_base_path: String = 'https://raw.githubusercontent.com/nf-core/test-datasets/'
+
+    // Suffix to add to the trace report filename. Default is the date and time in the format yyyy-MM-dd_HH-mm-ss.
+    trace_report_suffix: String
+
+    // Display the help message.
+    // Untyped: --help also takes a param name
+    help = false
+
+    // Display the full detailed help message.
+    help_full: Boolean = false
+
+    // Display hidden parameters in the help message (only works when --help or --help_full are provided).
+    show_hidden: Boolean = false
+
+    // ---- Set in config, not in the schema ----
+
+    // Genome references, keyed by --genome, set in config
+    genomes: Map = [:]
+}
+
 workflow {
 
     main:

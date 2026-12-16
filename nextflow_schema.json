@@ -28,18 +28,6 @@
                     "format": "directory-path",
                     "description": "The output directory where the results will be saved. You have to use absolute paths to storage on Cloud infrastructure.",
                     "fa_icon": "fas fa-folder-open"
-                },
-                "email": {
-                    "type": "string",
-                    "description": "Email address for completion summary.",
-                    "fa_icon": "fas fa-envelope",
-                    "help_text": "Set this parameter to your e-mail address to get a summary e-mail with details of the run sent to you when the workflow exits. If set in your user config file (`~/.nextflow/config`) then you don't need to specify this on the command line for every run.",
-                    "pattern": "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$"
-                },
-                "multiqc_title": {
-                    "type": "string",
-                    "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
-                    "fa_icon": "fas fa-file-signature"
                 }
             }
         },
@@ -54,8 +42,8 @@
                     "type": "string",
                     "fa_icon": "fas fa-toolbox",
                     "description": "Tools to use for building Panel of Normals or models.",
-                    "help_text": "Multiple tools separated with commas.\n\nTools available: CNVKIT,germlinecnvcaller,gens,mutect2",
-                    "pattern": "^((cnvkit|germlinecnvcaller|gens|mutect2)?,?)*(?<!,)$"
+                    "help_text": "Multiple tools separated with commas.\n\nTools available: cnvkit,germlinecnvcaller,gens,mutect2",
+                    "pattern": "^(?i:((cnvkit|germlinecnvcaller|gens|mutect2)?,?)*)(?<!,)$"
                 }
             },
             "fa_icon": "fas fa-user-cog"
@@ -107,6 +95,20 @@
                     "default": "s3://ngi-igenomes/igenomes",
                     "fa_icon": "fas fa-folder-open"
                 },
+                "igenomes_ignore": {
+                    "type": "boolean",
+                    "description": "Do not load the iGenomes reference config.",
+                    "fa_icon": "fas fa-ban",
+                    "hidden": true,
+                    "help_text": "Do not load `igenomes.config` when running the pipeline. You may choose this option if you observe clashes between custom parameters and those supplied in `igenomes.config`."
+                },
+                "igenomes_base": {
+                    "type": "string",
+                    "description": "The base path to the igenomes reference files",
+                    "fa_icon": "fas fa-ban",
+                    "hidden": true,
+                    "default": "s3://ngi-igenomes/igenomes/"
+                },
                 "fasta": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -125,23 +127,6 @@
                     "help_text": "This parameter is *mandatory* if `--genome` is not specified. If you don't have a BWA index available this will be generated for you automatically. Combine with `--save_reference` to save BWA index for future runs.",
                     "fa_icon": "far fa-file-code"
                 },
-                "dict": {
-                    "type": ["string", "boolean"],
-                    "anyOf": [
-                        {
-                            "type": "string",
-                            "pattern": "^\\S+\\.dict$",
-                            "format": "file-path",
-                            "exists": true,
-                            "mimetype": "text/plain"
-                        },
-                        {
-                            "enum": ["false", false]
-                        }
-                    ],
-                    "description": "Path to sequence dictionary file",
-                    "fa_icon": "fas fa-file"
-                },
                 "fai": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -159,12 +144,12 @@
                     "description": "Path to fasta index file",
                     "fa_icon": "fas fa-file"
                 },
-                "gens_interval_list": {
+                "dict": {
                     "type": ["string", "boolean"],
                     "anyOf": [
                         {
                             "type": "string",
-                            "pattern": "^\\S+\\.interval_list$",
+                            "pattern": "^\\S+\\.dict$",
                             "format": "file-path",
                             "exists": true,
                             "mimetype": "text/plain"
@@ -173,7 +158,7 @@
                             "enum": ["false", false]
                         }
                     ],
-                    "description": "Path to GENS interval list file",
+                    "description": "Path to sequence dictionary file",
                     "fa_icon": "fas fa-file"
                 },
                 "gcnv_exclude_bed": {
@@ -293,6 +278,23 @@
                     "description": "Path to directory for target interval_list file.",
                     "help_text": "If the regions you would like to analyse are in interval_list format, use this option. If you have a bed file, use `target_bed` parameter instead."
                 },
+                "gens_interval_list": {
+                    "type": ["string", "boolean"],
+                    "anyOf": [
+                        {
+                            "type": "string",
+                            "pattern": "^\\S+\\.interval_list$",
+                            "format": "file-path",
+                            "exists": true,
+                            "mimetype": "text/plain"
+                        },
+                        {
+                            "enum": ["false", false]
+                        }
+                    ],
+                    "description": "Path to GENS interval list file",
+                    "fa_icon": "fas fa-file"
+                },
                 "mutect2_target_bed": {
                     "type": ["string", "boolean"],
                     "anyOf": [
@@ -309,20 +311,6 @@
                     ],
                     "description": "Path to target bed file",
                     "fa_icon": "fas fa-file"
-                },
-                "igenomes_ignore": {
-                    "type": "boolean",
-                    "description": "Do not load the iGenomes reference config.",
-                    "fa_icon": "fas fa-ban",
-                    "hidden": true,
-                    "help_text": "Do not load `igenomes.config` when running the pipeline. You may choose this option if you observe clashes between custom parameters and those supplied in `igenomes.config`."
-                },
-                "igenomes_base": {
-                    "type": "string",
-                    "description": "The base path to the igenomes reference files",
-                    "fa_icon": "fas fa-ban",
-                    "hidden": true,
-                    "default": "s3://ngi-igenomes/igenomes/"
                 }
             }
         },
@@ -551,6 +539,13 @@
                     "enum": ["symlink", "rellink", "link", "copy", "copyNoFollow", "move"],
                     "hidden": true
                 },
+                "email": {
+                    "type": "string",
+                    "description": "Email address for completion summary.",
+                    "fa_icon": "fas fa-envelope",
+                    "help_text": "Set this parameter to your e-mail address to get a summary e-mail with details of the run sent to you when the workflow exits. If set in your user config file (`~/.nextflow/config`) then you don't need to specify this on the command line for every run.",
+                    "pattern": "^([a-zA-Z0-9_\\-\\.]+)@([a-zA-Z0-9_\\-\\.]+)\\.([a-zA-Z]{2,5})$"
+                },
                 "email_on_fail": {
                     "type": "string",
                     "description": "Email address for completion summary, only when pipeline fails.",
@@ -578,6 +573,11 @@
                     "description": "Do not use coloured log outputs.",
                     "fa_icon": "fas fa-palette",
                     "hidden": true
+                },
+                "multiqc_title": {
+                    "type": "string",
+                    "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
+                    "fa_icon": "fas fa-file-signature"
                 },
                 "multiqc_config": {
                     "type": "string",

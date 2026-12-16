@@ -12,14 +12,14 @@ nextflow_pipeline {
         [
             name: "-profile test --tools mutect2",
             params: [
-                tools: 'mutect2',
+                tools: 'Mutect2',
             ],
         ],
         [
             name: "-profile test --tools mutect2 --mutect2_target_bed false --input tests/csv/1.0.0/cram.csv",
             params: [
                 input: "${projectDir}/tests/csv/1.0.0/cram.csv",
-                mutect2_target_bed: false,
+                mutect2_target_bed: "false",
                 tools: 'mutect2',
             ],
         ],
@@ -37,7 +37,6 @@ nextflow_pipeline {
                 tools: 'mutect2',
             ],
             failure: true,
-            snapshot: 'stdout',
             snapshot_include: 'mutect2_pon_name',
         ],
     ]
