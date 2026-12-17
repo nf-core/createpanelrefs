@@ -7,10 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Added`
 
+- [#114](https://github.com/nf-core/createpanelrefs/pull/114) - Add `--references` datasheet input
+- [#114](https://github.com/nf-core/createpanelrefs/pull/114) - Add `--assay` to read target files from an assay datasheet YAML
+
 ### `Changed`
 
 - [#108](https://github.com/nf-core/createpanelrefs/pull/108) - Back to dev
 - [#113](https://github.com/nf-core/createpanelrefs/pull/113) - Update nf-schema to 3.0.0
+- [#114](https://github.com/nf-core/createpanelrefs/pull/114) - Update nf-schema to 3.1.0
 - [#115](https://github.com/nf-core/createpanelrefs/pull/115) - Update all nf-core modules
 - [#116](https://github.com/nf-core/createpanelrefs/pull/116) - Template update for nf-core/tools v4.2.2
 - [#117](https://github.com/nf-core/createpanelrefs/pull/117) - `--tools` is now case-insensitive
@@ -23,6 +27,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#118](https://github.com/nf-core/createpanelrefs/pull/118) - Reference parameters accept `false` to skip the `--genome` file
 
+| Params                         | Status |
+| ------------------------------ | ------ |
+| `--assay`                      | Added  |
+| `--references`                 | Added  |
+| `--references_base_path`       | Added  |
+| `--references_datasheets_path` | Added  |
+
 ### `Dependencies` - modules
 
 | Dependency | Old version | New version |
@@ -32,9 +43,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### `Dependencies` - Nextflow plugins
 
-| Dependency | Old version | New version |
-| ---------- | ----------- | ----------- |
-| nf-schema  | 2.7.2       | 3.0.0       |
+| Dependency    | Old version | New version |
+| ------------- | ----------- | ----------- |
+| nf-core-utils | 0.7.0       | 0.8.0       |
+| nf-schema     | 2.7.2       | 3.1.0       |
 
 ### `Deprecated`
 

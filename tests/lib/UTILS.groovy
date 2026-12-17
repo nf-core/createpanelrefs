@@ -15,6 +15,7 @@ class UTILS {
         // These strings are not stable and should be ignored
         def snapshot_ignore_list = [
             "Creating env using",
+            "getReferences() is beta",
             "Got an interrupted  exception while taking agent result",
             "No citation metadata found for tool 'coreutils'",
             "No citation metadata found for tool 'find'",

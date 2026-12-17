@@ -103,11 +103,37 @@ To further assist in reproducibility, you can use share and reuse [parameter fil
 > [!TIP]
 > If you wish to share such profile (such as upload as supplementary material for academic publications), make sure to NOT include cluster specific paths to files, nor institutional specific profiles.
 
-## Workflow specific arguments
+## Reference selection
 
-Reference files not given on the command line come from `--genome`.
-Set a reference parameter to `false` to skip the `--genome` file, e.g. `--mutect2_target_bed false`.
+Reference attributes (`--fasta`, `--fai`, `--dict` and the other reference parameters) are each resolved from the first source that supplies them:
+
+1. Explicit parameters.
+2. A references datasheet, passed with `--references`, or located from `--references_datasheets_path` with `--genome` and `--igenomes_ignore`.
+3. An iGenomes catalogue entry for `--genome`.
+
+Set a reference parameter to `false` to turn it off, whichever source supplies it, e.g. `--mutect2_target_bed false`.
 In a params file, write it as the string `"false"`.
+
+`--references` and `--genome` are mutually exclusive: passing both is an error.
+
+With `--igenomes_ignore`, `--genome` is a path under `--references_datasheets_path`, without `.yml`, e.g. `--genome GATK/GRCh38`.
+
+Datasheet paths may carry `${params.references_base_path}` placeholders, resolved when the datasheet loads. The default fits the `igenomes/` datasheets; set `--references_base_path s3://nf-core-references` for the `genomes/` datasheets. The resolution order and the datasheet format are documented in the [nf-core/references usage documentation](https://nf-co.re/references/usage).
+
+Datasheets can provide `fasta`, `fai`, `dict`, `gcnv_ploidy_priors`, `gcnv_exclude_bed`, `gcnv_exclude_interval_list`, `gcnv_mappable_regions` and `gcnv_segmental_duplications`.
+
+## Assay selection
+
+Assay target files (`gcnv_target_bed`, `gcnv_target_interval_list`, `gens_interval_list`, `mutect2_target_bed`) are read from an assay datasheet passed with `--assay`, a YAML file with one record:
+
+```yaml
+- genome: GRCh38.chr21.testdata
+  mutect2_target_bed: https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/chr21/sequence/multi_intervals.bed
+```
+
+`--assay` needs `--references` or `--genome`, and its `genome` must match the reference genome: the `--genome` key, or the `genome` of the references datasheet. An explicit parameter, e.g. `--mutect2_target_bed`, takes precedence over the assay datasheet.
+
+## Workflow specific arguments
 
 ### cnvkit
 

@@ -15,18 +15,20 @@ IMPORT FUNCTIONS / MODULES / SUBWORKFLOWS / WORKFLOWS
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
-include { CREATEPANELREFS         } from './workflows/createpanelrefs'
-include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
-include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
-include { PREPARE_GENOME          } from './subworkflows/local/prepare_genome'
-include { MULTIQC                 } from './modules/nf-core/multiqc'
 include { defineToolsList         } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
-include { paramsSummaryMap        } from 'plugin/nf-schema'
 include { citationsOnTheFly       } from 'plugin/nf-core-utils'
-include { getGenomeAttribute      } from 'plugin/nf-core-utils'
 include { methodsDescriptionText  } from 'plugin/nf-core-utils'
+include { paramsSummaryMap        } from 'plugin/nf-schema'
 include { paramsSummaryMultiqc    } from 'plugin/nf-core-utils'
 include { softwareVersionsToYAML  } from 'plugin/nf-core-utils'
+
+include { MULTIQC                 } from './modules/nf-core/multiqc'
+
+include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
+include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_createpanelrefs_pipeline'
+include { PREPARE_GENOME          } from './subworkflows/local/prepare_genome'
+
+include { CREATEPANELREFS         } from './workflows/createpanelrefs'
 
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -53,8 +55,20 @@ params {
 
     // ---- Reference genome options ----
 
-    // Name of iGenomes reference.
+    // Reference genome name: an iGenomes catalogue key, or a references-datasheets path when igenomes_ignore is set. Do not combine with --references.
     genome: String?
+
+    // Path to a references-datasheets YAML supplying reference files and metadata. Do not combine with --genome.
+    references: String?
+
+    // Path to an assay datasheet YAML supplying the target files of a capture assay.
+    assay: String?
+
+    // Base URL or path for references-datasheets files loaded via --genome with --igenomes_ignore.
+    references_datasheets_path: String = 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/igenomes'
+
+    // Base path substituted for ${params.references_base_path} placeholders in datasheet paths.
+    references_base_path: String = 's3://ngi-igenomes/igenomes'
 
     // Do not load the iGenomes reference config.
     igenomes_ignore: Boolean
@@ -249,20 +263,11 @@ params {
 workflow {
 
     main:
-    def dict                        = resolveReference('dict')
-    def fai                         = resolveReference('fai')
-    def fasta                       = resolveReference('fasta')
-    def gcnv_exclude_bed            = resolveReference('gcnv_exclude_bed')
-    def gcnv_exclude_interval_list  = resolveReference('gcnv_exclude_interval_list')
-    def gcnv_mappable_regions       = resolveReference('gcnv_mappable_regions')
-    def gcnv_ploidy_priors          = resolveReference('gcnv_ploidy_priors')
-    def gcnv_segmental_duplications = resolveReference('gcnv_segmental_duplications')
-    def gcnv_target_bed             = resolveReference('gcnv_target_bed')
-    def gcnv_target_interval_list   = resolveReference('gcnv_target_interval_list')
-    def gens_interval_list          = resolveReference('gens_interval_list')
-    def mutect2_target_bed          = resolveReference('mutect2_target_bed')
     // Define list of tools to run
     def tools = defineToolsList(params.tools)
+
+    def references_schema = "${projectDir}/assets/schema_references.json"
+    def assay_schema = "${projectDir}/assets/schema_assay.json"
 
     // SUBWORKFLOW: Run initialisation tasks
     PIPELINE_INITIALISATION(
@@ -284,26 +289,34 @@ workflow {
         params.gens_pon_name,
         params.mutect2_pon_name,
         params.genome,
-        params.genomes,
+        params.igenomes_ignore,
+        params.references,
+        params.references_datasheets_path,
+        references_schema,
+        params,
+        params.assay,
+        assay_schema,
     )
+
+    def references = PIPELINE_INITIALISATION.out.references.getVal()
 
     PREPARE_GENOME(
         tools,
         params.cnvkit_annotate,
         params.cnvkit_targets,
-        dict,
-        fai,
-        fasta,
-        gcnv_exclude_bed,
-        gcnv_exclude_interval_list,
-        gcnv_mappable_regions,
-        gcnv_ploidy_priors,
-        gcnv_segmental_duplications,
-        gcnv_target_bed,
-        gcnv_target_interval_list,
-        gens_interval_list,
+        references.dict,
+        references.fai,
+        references.fasta,
+        references.gcnv_exclude_bed,
+        references.gcnv_exclude_interval_list,
+        references.gcnv_mappable_regions,
+        references.gcnv_ploidy_priors,
+        references.gcnv_segmental_duplications,
+        references.gcnv_target_bed,
+        references.gcnv_target_interval_list,
+        references.gens_interval_list,
         params.mutect2_intervals_num,
-        mutect2_target_bed,
+        references.mutect2_target_bed,
     )
 
     // WORKFLOW: Run main workflow
@@ -554,10 +567,4 @@ workflow NFCORE_CREATEPANELREFS {
     germlinecnvcaller_cnv          = CREATEPANELREFS.out.germlinecnvcaller_cnv
     germlinecnvcaller_ploidy_model = CREATEPANELREFS.out.germlinecnvcaller_ploidy_model
     germlinecnvcaller_read_counts  = CREATEPANELREFS.out.germlinecnvcaller_read_counts
-}
-
-// 'false' turns a reference off; unset falls back to --genome
-def resolveReference(String name) {
-    def value = params[name]
-    return value == 'false' ? null : (value ?: getGenomeAttribute(name))
 }
