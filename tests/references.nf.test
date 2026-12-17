@@ -7,13 +7,16 @@ nextflow_pipeline {
     tag "pipeline"
     tag "pipeline_createpanelrefs"
 
+    // Pin the datasheets so snapshots do not change with references-datasheets updates
+    def references_datasheets_path = 'https://raw.githubusercontent.com/nf-core/references-datasheets/1f41625b1baa1e202e5b5fc23963e07240eb359d/genomes/Homo_sapiens'
+
     def test_scenario = [
         [
             name: "-profile test --tools cnvkit --genome null --references GATK/GRCh38_chr21.yml",
             params: [
                 assay: null,
                 genome: null,
-                references: 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/genomes/Homo_sapiens/GATK/GRCh38_chr21.yml',
+                references: "${references_datasheets_path}/GATK/GRCh38_chr21.yml",
                 references_base_path: 's3://nf-core-references',
                 tools: 'cnvkit',
             ],
@@ -25,7 +28,7 @@ nextflow_pipeline {
                 genome: 'GATK/GRCh38_chr21',
                 igenomes_ignore: true,
                 references_base_path: 's3://nf-core-references',
-                references_datasheets_path: 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/genomes/Homo_sapiens',
+                references_datasheets_path: references_datasheets_path,
                 tools: 'cnvkit',
             ],
         ],
@@ -42,7 +45,7 @@ nextflow_pipeline {
         [
             name: "-profile test --tools cnvkit --references GATK/GRCh38_chr21.yml",
             params: [
-                references: 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/genomes/Homo_sapiens/GATK/GRCh38_chr21.yml',
+                references: "${references_datasheets_path}/GATK/GRCh38_chr21.yml",
                 references_base_path: 's3://nf-core-references',
                 tools: 'cnvkit',
             ],
@@ -77,7 +80,7 @@ nextflow_pipeline {
                 genome: null,
                 gcnv_scatter_content: 2,
                 input: "${projectDir}/tests/csv/1.0.0/bam_sorted.csv",
-                references: 'https://raw.githubusercontent.com/nf-core/references-datasheets/latest/genomes/Homo_sapiens/GATK/GRCh38_chr22.yml',
+                references: "${references_datasheets_path}/GATK/GRCh38_chr22.yml",
                 references_base_path: 's3://nf-core-references',
                 tools: 'germlinecnvcaller',
             ],
